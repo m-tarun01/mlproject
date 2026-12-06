@@ -9,5 +9,6 @@ Flask
 requests
 jupyter
 ipykernel
+dill
 
 -e .
