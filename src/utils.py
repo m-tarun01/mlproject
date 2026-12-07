@@ -28,24 +28,32 @@ def save_object(file_path, obj):
     
     
     
-def evaluate_models(xtrain, ytrain, xtest, ytest, models):
+def evaluate_models(xtrain, ytrain, xtest, ytest, models, param):
     try:
         report = {}
         
         for i in range(len(list(models))):
             model = list(models.values())[i]
-            # para = param[list(models.keys())[i]]
+            para=param[list(models.keys())[i]]
             
             # gs = GridSearchCV()
             # gs.fit(xtrain , ytrain)
             
-            # gs = GridSearchCV(model,para,cv=3)
-            # gs.fit(xtrain,ytrain)
+            gs = GridSearchCV(
+                estimator=model,
+                param_grid=para,
+                cv=3,
+                scoring='r2',
+                n_jobs=-1
+            )
             
-            # model.set_params(**gs.best_params_)
-            # model.fit(xtrain , ytrain)
+            gs.fit(xtrain,ytrain)
             
-            model.fit(xtrain, ytrain)  # Train model
+            model.set_params(**gs.best_params_)
+            
+            model.fit(xtrain , ytrain)
+            
+            # model.fit(xtrain, ytrain)  # Train model
 
             y_train_pred = model.predict(xtrain)
 
