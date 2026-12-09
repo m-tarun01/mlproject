@@ -375,7 +375,7 @@ B.Com (Hons.) | Data Science & Machine Learning Enthusiast
 Interested in Machine Learning, Applied AI, Data Science, and Cloud Technologies.
 
 - GitHub: [Your GitHub Profile](https://github.com/m-tarun01)
-- LinkedIn: [Your LinkedIn Profile](hwww.linkedin.com/in/tarun-mahor)
+- LinkedIn: [Your LinkedIn Profile](https://www.linkedin.com/in/tarun-mahor/)
 - Portfolio: [Data Science Portfolio](https://www.datascienceportfol.io/tmahor507)
 
 ---
