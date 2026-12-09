@@ -1,0 +1,269 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Model Performance | Student Performance Indicator</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="performance-container">
+
+        <!-- Header -->
+        <header class="performance-header">
+
+            <div>
+                <p class="section-label">MODEL ANALYTICS</p>
+                <h1>Model Performance</h1>
+                <p class="header-description">
+                    Evaluation results of the Student Performance Indicator model.
+                </p>
+            </div>
+
+            <a href="{{ url_for('index') }}" class="back-button">
+                Back to Home
+            </a>
+
+        </header>
+
+
+        <!-- Model Overview -->
+        <section class="model-overview">
+
+            <div class="overview-card">
+                <p class="card-label">SELECTED MODEL</p>
+                <h2>{{ report.selected_model }}</h2>
+                <p class="card-description">Best model selected through cross-validation</p>
+            </div>
+
+            <div class="overview-card">
+                <p class="card-label">CROSS-VALIDATION MACRO F1</p>
+                <h2>
+                    {{ (report.cross_validation_macro_f1 * 100) | round(2) }}%
+                </h2>
+                <p class="card-description">5-Fold Stratified Cross-Validation</p>
+            </div>
+
+        </section>
+
+
+        <!-- Test Evaluation Metrics -->
+        <section class="performance-section">
+
+            <div class="section-heading">
+                <p class="section-label">TEST SET EVALUATION</p>
+                <h2>Evaluation Metrics</h2>
+                <p>Performance measured on the held-out test dataset.</p>
+            </div>
+
+            <div class="metrics-grid">
+
+                <div class="metric-card">
+                    <p>Accuracy</p>
+                    <h3>
+                        {{ (report.test_metrics.accuracy * 100) | round(2) }}%
+                    </h3>
+                </div>
+
+                <div class="metric-card">
+                    <p>Macro Precision</p>
+                    <h3>
+                        {{ (report.test_metrics.macro_precision * 100) | round(2) }}%
+                    </h3>
+                </div>
+
+                <div class="metric-card">
+                    <p>Macro Recall</p>
+                    <h3>
+                        {{ (report.test_metrics.macro_recall * 100) | round(2) }}%
+                    </h3>
+                </div>
+
+                <div class="metric-card">
+                    <p>Macro F1-Score</p>
+                    <h3>
+                        {{ (report.test_metrics.macro_f1 * 100) | round(2) }}%
+                    </h3>
+                </div>
+
+                <div class="metric-card">
+                    <p>Weighted F1-Score</p>
+                    <h3>
+                        {{ (report.test_metrics.weighted_f1 * 100) | round(2) }}%
+                    </h3>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Classification Report -->
+        <section class="performance-section">
+
+            <div class="section-heading">
+                <p class="section-label">CLASS-WISE ANALYSIS</p>
+                <h2>Classification Report</h2>
+                <p>Detailed evaluation for each performance category.</p>
+            </div>
+
+            <div class="table-wrapper">
+
+                <table class="performance-table">
+
+                    <thead>
+                        <tr>
+                            <th>Performance Category</th>
+                            <th>Precision</th>
+                            <th>Recall</th>
+                            <th>F1-Score</th>
+                            <th>Support</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for label in report.confusion_matrix.labels %}
+
+                        {% set class_metrics = report.classification_report[label] %}
+
+                        <tr>
+                            <td>{{ label }}</td>
+
+                            <td>
+                                {{ (class_metrics.precision * 100) | round(2) }}%
+                            </td>
+
+                            <td>
+                                {{ (class_metrics.recall * 100) | round(2) }}%
+                            </td>
+
+                            <td>
+                                {{ (class_metrics['f1-score'] * 100) | round(2) }}%
+                            </td>
+
+                            <td>{{ class_metrics.support | int }}</td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- Confusion Matrix -->
+        <section class="performance-section">
+
+            <div class="section-heading">
+                <p class="section-label">PREDICTION ANALYSIS</p>
+                <h2>Confusion Matrix</h2>
+                <p>
+                    Compare actual classifications against model predictions.
+                </p>
+            </div>
+
+            <div class="table-wrapper">
+
+                <table class="confusion-table">
+
+                    <thead>
+                        <tr>
+                            <th>Actual / Predicted</th>
+
+                            {% for label in report.confusion_matrix.labels %}
+                            <th>{{ label }}</th>
+                            {% endfor %}
+
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for row in report.confusion_matrix.matrix %}
+
+                        {% set row_index = loop.index0 %}
+
+                        <tr>
+
+                            <th>
+                                {{ report.confusion_matrix.labels[row_index] }}
+                            </th>
+
+                            {% for value in row %}
+
+                            <td class="{% if row_index == loop.index0 %}diagonal-cell{% endif %}">
+                                {{ value }}
+                            </td>
+
+                            {% endfor %}
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <p class="matrix-note">
+                Diagonal cells represent correctly classified observations.
+                Other cells represent incorrect classifications.
+            </p>
+
+        </section>
+
+
+        <!-- Model Limitations -->
+        <section class="performance-section limitations-section">
+
+            <div class="section-heading">
+                <p class="section-label">IMPORTANT INFORMATION</p>
+                <h2>Model Limitations</h2>
+            </div>
+
+            <ul>
+                <li>
+                    The model uses only three categorical input features.
+                </li>
+
+                <li>
+                    The dataset contains an imbalanced distribution of
+                    performance categories.
+                </li>
+
+                <li>
+                    The model's predictions are estimates and should not be
+                    treated as definitive assessments of students.
+                </li>
+
+                <li>
+                    This project is intended for educational and exploratory
+                    purposes, not high-stakes academic decisions.
+                </li>
+            </ul>
+
+        </section>
+
+
+        <!-- Footer -->
+        <footer class="performance-footer">
+            <p>Student Performance Indicator | Model Evaluation Dashboard</p>
+        </footer>
+
+    </div>
+
+</body>
+</html>

@@ -28,48 +28,48 @@ def save_object(file_path, obj):
     
     
     
-def evaluate_models(xtrain, ytrain, xtest, ytest, models, param):
-    try:
-        report = {}
+# def evaluate_models(xtrain, ytrain, xtest, ytest, models, param):
+#     try:
+#         report = {}
         
-        for i in range(len(list(models))):
-            model = list(models.values())[i]
-            para=param[list(models.keys())[i]]
+#         for i in range(len(list(models))):
+#             model = list(models.values())[i]
+#             para=param[list(models.keys())[i]]
             
-            # gs = GridSearchCV()
-            # gs.fit(xtrain , ytrain)
+#             # gs = GridSearchCV()
+#             # gs.fit(xtrain , ytrain)
             
-            gs = GridSearchCV(
-                estimator=model,
-                param_grid=para,
-                cv=3,
-                scoring='r2',
-                n_jobs=-1
-            )
+#             gs = GridSearchCV(
+#                 estimator=model,
+#                 param_grid=para,
+#                 cv=3,
+#                 scoring='r2',
+#                 n_jobs=-1
+#             )
             
-            gs.fit(xtrain,ytrain)
+#             gs.fit(xtrain,ytrain)
             
-            model.set_params(**gs.best_params_)
+#             model.set_params(**gs.best_params_)
             
-            model.fit(xtrain , ytrain)
+#             model.fit(xtrain , ytrain)
             
-            # model.fit(xtrain, ytrain)  # Train model
+#             # model.fit(xtrain, ytrain)  # Train model
 
-            y_train_pred = model.predict(xtrain)
+#             y_train_pred = model.predict(xtrain)
 
-            y_test_pred = model.predict(xtest)
+#             y_test_pred = model.predict(xtest)
 
-            train_model_score = r2_score(ytrain, y_train_pred)
+#             train_model_score = r2_score(ytrain, y_train_pred)
 
-            test_model_score = r2_score(ytest, y_test_pred)
+#             test_model_score = r2_score(ytest, y_test_pred)
 
-            report[list(models.keys())[i]] = test_model_score
+#             report[list(models.keys())[i]] = test_model_score
             
-        return report
+#         return report
             
             
-    except Exception as e:
-        raise Custom_Exception(e, sys)
+#     except Exception as e:
+#         raise Custom_Exception(e, sys)
     
 
 def load_object(file_path):

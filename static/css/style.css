@@ -1,0 +1,1298 @@
+
+/* =========================================
+   1. GLOBAL CONFIGURATION
+========================================= */
+
+:root {
+    --bg-primary: #1A1A1A;
+    --bg-secondary: #202020;
+    --bg-card: #242424;
+    --bg-input: #1E1E1E;
+
+    --text-primary: #E0E0E0;
+    --text-secondary: #999999;
+    --text-muted: #6F6F6F;
+
+    --accent: #16A6A0;
+    --accent-hover: #128C87;
+
+    --border: #343434;
+
+    --success: #35C98A;
+
+    --sidebar-width: 250px;
+}
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+html {
+    scroll-behavior: smooth;
+}
+
+
+body {
+    background: var(--bg-primary);
+    color: var(--text-primary);
+
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+
+    min-height: 100vh;
+}
+
+
+/* =========================================
+   2. MAIN LAYOUT
+========================================= */
+
+.app-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 35px 45px;
+    margin-left: var(--sidebar-width);
+}
+
+
+/* =========================================
+   3. SIDEBAR
+========================================= */
+
+.sidebar {
+    width: var(--sidebar-width);
+
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+
+    background: #151515;
+
+    border-right: 1px solid var(--border);
+
+    padding: 30px 20px;
+
+    display: flex;
+    flex-direction: column;
+
+    z-index: 100;
+}
+
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    margin-bottom: 65px;
+}
+
+
+.brand-icon {
+    width: 42px;
+    height: 42px;
+
+    display: grid;
+    place-items: center;
+
+    background: var(--accent);
+
+    color: white;
+
+    font-size: 22px;
+    font-weight: 800;
+
+    border-radius: 12px;
+}
+
+
+.brand-text h2 {
+    font-size: 17px;
+    letter-spacing: 1px;
+}
+
+
+.brand-text h2 span {
+    color: var(--accent);
+}
+
+
+.brand-text p {
+    font-size: 8px;
+    color: var(--text-muted);
+    letter-spacing: 1.3px;
+
+    margin-top: 4px;
+}
+
+
+.nav-heading {
+    color: var(--text-muted);
+    font-size: 10px;
+    letter-spacing: 1.5px;
+
+    margin-bottom: 18px;
+    padding-left: 10px;
+}
+
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    padding: 13px 12px;
+
+    margin-bottom: 8px;
+
+    text-decoration: none;
+
+    color: var(--text-secondary);
+
+    font-size: 13px;
+
+    border-radius: 8px;
+
+    transition: 0.2s ease;
+}
+
+
+.nav-item span {
+    font-size: 17px;
+}
+
+
+.nav-item:hover,
+.nav-item.active {
+    background: #252F2E;
+    color: var(--accent);
+}
+
+
+.sidebar-bottom {
+    margin-top: auto;
+}
+
+
+.system-status {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    font-size: 11px;
+    color: var(--text-secondary);
+
+    padding: 12px;
+
+    background: #202020;
+
+    border-radius: 8px;
+
+    margin-bottom: 25px;
+}
+
+
+.status-dot {
+    height: 7px;
+    width: 7px;
+
+    border-radius: 50%;
+
+    background: var(--success);
+
+    display: inline-block;
+
+    box-shadow: 0 0 10px #35C98A66;
+}
+
+
+.sidebar-bottom > p {
+    color: var(--text-muted);
+    font-size: 9px;
+    margin-top: 7px;
+}
+
+
+/* =========================================
+   4. TOPBAR
+========================================= */
+
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding-bottom: 25px;
+
+    border-bottom: 1px solid var(--border);
+}
+
+
+.breadcrumb {
+    color: var(--text-muted);
+    font-size: 10px;
+    letter-spacing: 1.5px;
+
+    margin-bottom: 9px;
+}
+
+
+.topbar h1 {
+    font-size: 23px;
+    font-weight: 600;
+}
+
+
+.topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+
+.live-indicator {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    color: var(--text-secondary);
+    font-size: 11px;
+}
+
+
+.profile-avatar {
+    height: 38px;
+    width: 38px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 50%;
+
+    background: #303B39;
+
+    color: var(--accent);
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+
+/* =========================================
+   5. WELCOME SECTION
+========================================= */
+
+.welcome-section {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 45px 0 35px;
+}
+
+
+.eyebrow {
+    color: var(--accent);
+
+    font-size: 10px;
+    font-weight: 700;
+
+    letter-spacing: 1.7px;
+
+    margin-bottom: 13px;
+}
+
+
+.welcome-section h2 {
+    font-size: clamp(28px, 3vw, 40px);
+
+    line-height: 1.2;
+    letter-spacing: -1.5px;
+}
+
+
+.welcome-section h2 span {
+    color: var(--accent);
+}
+
+
+.welcome-description {
+    color: var(--text-secondary);
+
+    font-size: 13px;
+    line-height: 1.8;
+
+    max-width: 520px;
+
+    margin-top: 15px;
+}
+
+
+.welcome-decoration {
+    padding-right: 60px;
+}
+
+
+.decoration-circle {
+    width: 115px;
+    height: 115px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 50%;
+
+    border: 1px solid #16A6A044;
+
+    box-shadow:
+        0 0 35px #16A6A015,
+        inset 0 0 30px #16A6A015;
+
+    color: var(--accent);
+
+    font-size: 30px;
+    font-weight: 700;
+}
+
+
+/* =========================================
+   6. STAT CARDS
+========================================= */
+
+.stats-grid {
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 18px;
+
+    margin-bottom: 30px;
+}
+
+
+.stat-card {
+    background: var(--bg-card);
+
+    border: 1px solid var(--border);
+
+    border-radius: 12px;
+
+    padding: 22px;
+}
+
+
+.stat-label {
+    font-size: 10px;
+    color: var(--text-muted);
+
+    letter-spacing: 1.2px;
+}
+
+
+.stat-card h3 {
+    font-size: 24px;
+
+    margin: 13px 0 7px;
+}
+
+
+.stat-description {
+    color: var(--text-secondary);
+
+    font-size: 11px;
+}
+
+
+/* =========================================
+   7. CONTENT GRID
+========================================= */
+
+.content-grid {
+    display: grid;
+
+    grid-template-columns: minmax(0, 1.5fr) minmax(270px, 0.9fr);
+
+    gap: 20px;
+
+    align-items: start;
+}
+
+
+.prediction-panel,
+.category-panel {
+    background: var(--bg-card);
+
+    border: 1px solid var(--border);
+
+    border-radius: 13px;
+
+    padding: 27px;
+}
+
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+
+    margin-bottom: 28px;
+}
+
+
+.panel-header h2 {
+    font-size: 19px;
+    margin-bottom: 8px;
+}
+
+
+.panel-description,
+.category-intro {
+    color: var(--text-secondary);
+
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+
+.step-indicator {
+    color: var(--text-muted);
+    font-size: 10px;
+
+    background: #303030;
+
+    padding: 8px 10px;
+
+    border-radius: 6px;
+}
+
+
+/* =========================================
+   8. FORM ELEMENTS
+========================================= */
+
+.form-group {
+    margin-bottom: 23px;
+}
+
+
+.form-group label {
+    display: block;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    margin-bottom: 10px;
+}
+
+
+.form-group select {
+    width: 100%;
+
+    background: var(--bg-input);
+
+    color: var(--text-primary);
+
+    border: 1px solid var(--border);
+
+    border-radius: 8px;
+
+    padding: 14px;
+
+    font-size: 12px;
+
+    outline: none;
+
+    transition: 0.2s ease;
+
+    cursor: pointer;
+}
+
+
+.form-group select:focus {
+    border-color: var(--accent);
+
+    box-shadow: 0 0 0 3px #16A6A01A;
+}
+
+
+.form-group select option {
+    background: #202020;
+    color: var(--text-primary);
+}
+
+
+.form-note {
+    color: var(--text-muted);
+
+    font-size: 10px;
+
+    margin-bottom: 22px;
+}
+
+
+.form-note span {
+    color: var(--accent);
+    margin-right: 5px;
+}
+
+
+/* =========================================
+   9. PREDICTION BUTTON
+========================================= */
+
+.predict-button {
+    width: 100%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 15px 18px;
+
+    border: none;
+
+    border-radius: 8px;
+
+    background: var(--accent);
+
+    color: #FFFFFF;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+
+.predict-button:hover {
+    background: var(--accent-hover);
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 7px 20px #16A6A025;
+}
+
+
+.button-arrow {
+    font-size: 20px;
+}
+
+
+/* =========================================
+   10. PREDICTION RESULT
+========================================= */
+
+.result-panel {
+    margin-top: 25px;
+
+    padding: 20px;
+
+    border: 1px solid #16A6A055;
+
+    border-radius: 10px;
+
+    background: #16A6A00C;
+}
+
+
+.result-panel h3 {
+    font-size: 15px;
+    margin-bottom: 12px;
+}
+
+
+.result-value {
+    font-size: 25px;
+
+    font-weight: 700;
+
+    color: var(--accent);
+
+    margin-bottom: 12px;
+}
+
+
+.result-panel > p:last-child {
+    font-size: 11px;
+    color: var(--text-secondary);
+    line-height: 1.7;
+}
+
+
+/* =========================================
+   11. PERFORMANCE CATEGORIES
+========================================= */
+
+.category-intro {
+    margin-bottom: 25px;
+}
+
+
+.category-item {
+    display: flex;
+    align-items: center;
+
+    gap: 14px;
+
+    padding: 16px 0;
+
+    border-bottom: 1px solid var(--border);
+}
+
+
+.category-number {
+    width: 34px;
+    height: 34px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 8px;
+
+    background: #303030;
+
+    color: var(--accent);
+
+    font-size: 11px;
+    font-weight: 700;
+}
+
+
+.category-info h3 {
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+
+.category-info p {
+    font-size: 10px;
+    color: var(--text-secondary);
+}
+
+
+.category-disclaimer {
+    font-size: 10px;
+    color: var(--text-muted);
+
+    line-height: 1.7;
+
+    margin-top: 20px;
+}
+
+
+/* =========================================
+   12. FOOTER
+========================================= */
+
+.footer {
+    display: flex;
+    justify-content: space-between;
+
+    border-top: 1px solid var(--border);
+
+    padding-top: 20px;
+
+    margin-top: 35px;
+}
+
+
+.footer p {
+    color: var(--text-muted);
+    font-size: 10px;
+}
+
+
+/* =========================================
+   13. RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1100px) {
+
+    .main-content {
+        padding: 30px 25px;
+    }
+
+    .content-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome-decoration {
+        padding-right: 15px;
+    }
+
+}
+
+
+@media (max-width: 768px) {
+
+    .sidebar {
+        display: none;
+    }
+
+    .main-content {
+        margin-left: 0;
+        padding: 22px 18px;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome-section {
+        padding: 35px 0;
+    }
+
+    .welcome-decoration {
+        display: none;
+    }
+
+    .topbar h1 {
+        font-size: 19px;
+    }
+
+    .live-indicator {
+        display: none;
+    }
+
+    .prediction-panel,
+    .category-panel {
+        padding: 20px;
+    }
+
+    .footer {
+        gap: 12px;
+        flex-direction: column;
+    }
+
+}
+
+
+@media (max-width: 400px) {
+
+    .main-content {
+        padding: 18px 12px;
+    }
+
+    .welcome-section h2 {
+        font-size: 29px;
+    }
+
+    .topbar h1 {
+        font-size: 17px;
+    }
+
+}
+
+
+
+
+/* =========================================
+   JAVASCRIPT INTERACTION STYLES
+========================================= */
+
+/* Disabled prediction button */
+
+.predict-button:disabled {
+    opacity: 0.75;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+
+/* Loading content */
+
+.loading-content {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+
+/* Loading spinner */
+
+.spinner {
+    width: 16px;
+    height: 16px;
+
+    border: 2px solid #ffffff55;
+    border-top-color: #ffffff;
+
+    border-radius: 50%;
+
+    animation: spin 0.7s linear infinite;
+}
+
+
+/* Spinner animation */
+
+@keyframes spin {
+
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+
+}
+
+
+/* Prediction result entrance */
+
+.result-panel {
+    animation: resultAppear 0.5s ease;
+}
+
+
+@keyframes resultAppear {
+
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+/* ERROR MESSAGE */
+
+.error-panel {
+    margin-top: 20px;
+    padding: 16px 20px;
+    background: rgba(220, 53, 69, 0.10);
+    border: 1px solid rgba(220, 53, 69, 0.45);
+    border-radius: 10px;
+    color: #ff7777;
+    font-size: 14px;
+}
+
+
+
+/* ENHANCED PREDICTION RESULT */
+
+.result-panel {
+    border-left: 4px solid #16A6A0;
+}
+
+.result-value {
+    font-size: 30px;
+    font-weight: 700;
+    margin: 15px 0;
+}
+
+/* Category-specific colors */
+
+.result-panel.needs-improvement {
+    border-left-color: #E06C75;
+}
+
+.result-panel.developing {
+    border-left-color: #E5B567;
+}
+
+.result-panel.proficient {
+    border-left-color: #61A6D9;
+}
+
+.result-panel.advanced {
+    border-left-color: #16A6A0;
+}
+
+.result-description {
+    color: #E0E0E0;
+    line-height: 1.6;
+    margin-bottom: 22px;
+}
+
+/* Performance indicator */
+
+.performance-indicator {
+    margin: 22px 0;
+}
+
+.indicator-heading,
+.indicator-labels {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.indicator-track {
+    height: 9px;
+    background: #333333;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.indicator-fill {
+    height: 100%;
+    background: #16A6A0;
+    border-radius: 20px;
+    transition: width 0.6s ease;
+}
+
+.needs-improvement .indicator-fill {
+    background: #E06C75;
+}
+
+.developing .indicator-fill {
+    background: #E5B567;
+}
+
+.proficient .indicator-fill {
+    background: #61A6D9;
+}
+
+.advanced .indicator-fill {
+    background: #16A6A0;
+}
+
+.indicator-labels {
+    margin-top: 9px;
+    color: #A0A0A0;
+    font-size: 11px;
+}
+
+.result-disclaimer {
+    color: #A0A0A0;
+    font-size: 12px;
+    line-height: 1.6;
+    margin-top: 20px;
+}
+
+
+
+
+/* =========================================
+   MODEL PERFORMANCE DASHBOARD
+========================================= */
+
+.performance-container {
+    width: min(1200px, 92%);
+    margin: 0 auto;
+    padding: 40px 0;
+    color: #E0E0E0;
+}
+
+.performance-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 35px;
+}
+
+.performance-header h1 {
+    font-size: 32px;
+    margin: 8px 0;
+}
+
+.header-description,
+.section-heading > p:last-child {
+    color: #999;
+    font-size: 14px;
+}
+
+.section-label {
+    color: #16A6A0;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.back-button {
+    padding: 11px 18px;
+    border: 1px solid #16A6A0;
+    border-radius: 8px;
+    color: #16A6A0;
+    text-decoration: none;
+    font-size: 13px;
+    transition: 0.3s ease;
+}
+
+.back-button:hover {
+    background: #16A6A0;
+    color: #1A1A1A;
+}
+
+
+/* Model Overview */
+
+.model-overview {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-bottom: 45px;
+}
+
+.overview-card,
+.metric-card {
+    background: #242424;
+    border: 1px solid #353535;
+    border-radius: 12px;
+    padding: 24px;
+    transition: 0.3s ease;
+}
+
+.overview-card:hover,
+.metric-card:hover {
+    border-color: #16A6A0;
+    transform: translateY(-3px);
+}
+
+.card-label {
+    color: #999;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.overview-card h2 {
+    color: #16A6A0;
+    font-size: 26px;
+    margin: 15px 0 8px;
+}
+
+.card-description {
+    color: #888;
+    font-size: 12px;
+}
+
+
+/* Sections */
+
+.performance-section {
+    margin-bottom: 45px;
+}
+
+.section-heading {
+    margin-bottom: 20px;
+}
+
+.section-heading h2 {
+    font-size: 22px;
+    margin: 8px 0;
+}
+
+
+/* Metrics Grid */
+
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.metric-card p {
+    color: #999;
+    font-size: 12px;
+}
+
+.metric-card h3 {
+    color: #16A6A0;
+    font-size: 25px;
+    margin-top: 15px;
+}
+
+
+/* Tables */
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    background: #242424;
+    border: 1px solid #353535;
+    border-radius: 10px;
+}
+
+.performance-table,
+.confusion-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.performance-table th,
+.performance-table td,
+.confusion-table th,
+.confusion-table td {
+    padding: 16px 18px;
+    border-bottom: 1px solid #383838;
+    font-size: 13px;
+}
+
+.performance-table thead,
+.confusion-table thead {
+    background: #303030;
+}
+
+.performance-table th,
+.confusion-table th {
+    color: #16A6A0;
+    font-weight: 600;
+}
+
+.performance-table tbody tr:hover,
+.confusion-table tbody tr:hover {
+    background: #2C2C2C;
+}
+
+.performance-table tbody tr:last-child td,
+.confusion-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.performance-table td:first-child {
+    text-align: left;
+    font-weight: 600;
+}
+
+
+/* Confusion Matrix */
+
+.confusion-table td {
+    font-weight: 600;
+    font-size: 15px;
+}
+
+.confusion-table .diagonal-cell {
+    background: rgba(22, 166, 160, 0.15);
+    color: #16A6A0;
+}
+
+.matrix-note {
+    color: #888;
+    font-size: 12px;
+    margin-top: 12px;
+}
+
+
+/* Model Limitations */
+
+.limitations-section {
+    background: #242424;
+    border: 1px solid #353535;
+    border-left: 3px solid #16A6A0;
+    border-radius: 10px;
+    padding: 25px;
+}
+
+.limitations-section ul {
+    padding-left: 20px;
+}
+
+.limitations-section li {
+    color: #B5B5B5;
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 8px;
+}
+
+
+/* Footer */
+
+.performance-footer {
+    border-top: 1px solid #353535;
+    padding-top: 20px;
+    text-align: center;
+    color: #777;
+    font-size: 12px;
+}
+
+
+/* Responsive Design */
+
+@media (max-width: 900px) {
+
+    .metrics-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .performance-container {
+        padding: 25px 0;
+    }
+
+    .performance-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .performance-header h1 {
+        font-size: 25px;
+    }
+
+    .model-overview {
+        grid-template-columns: 1fr;
+    }
+
+    .metrics-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .metric-card {
+        padding: 18px;
+    }
+
+    .metric-card h3 {
+        font-size: 21px;
+    }
+
+    .performance-table th,
+    .performance-table td,
+    .confusion-table th,
+    .confusion-table td {
+        padding: 12px;
+        font-size: 12px;
+    }
+
+}
+
+
+
+
+/* Model Performance Navigation Button */
+
+.performance-nav-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 18px;
+    border: 1px solid #16A6A0;
+    border-radius: 8px;
+    color: #16A6A0;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.performance-nav-button:hover {
+    background: #16A6A0;
+    color: #1A1A1A;
+}

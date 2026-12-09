@@ -1,0 +1,84 @@
+{
+    "selected_model": "Support Vector Classifier",
+    "cross_validation_macro_f1": 0.3335813048253084,
+    "test_metrics": {
+        "accuracy": 0.345,
+        "macro_precision": 0.2958653570722536,
+        "macro_recall": 0.40809299447934516,
+        "macro_f1": 0.28972271781147785,
+        "weighted_f1": 0.35762704430567943
+    },
+    "classification_report": {
+        "Advanced": {
+            "precision": 0.32727272727272727,
+            "recall": 0.45,
+            "f1-score": 0.37894736842105264,
+            "support": 40.0
+        },
+        "Developing": {
+            "precision": 0.20689655172413793,
+            "recall": 0.11764705882352941,
+            "f1-score": 0.15,
+            "support": 51.0
+        },
+        "Needs Improvement": {
+            "precision": 0.09523809523809523,
+            "recall": 0.6666666666666666,
+            "f1-score": 0.16666666666666666,
+            "support": 6.0
+        },
+        "Proficient": {
+            "precision": 0.5540540540540541,
+            "recall": 0.39805825242718446,
+            "f1-score": 0.4632768361581921,
+            "support": 103.0
+        },
+        "accuracy": 0.345,
+        "macro avg": {
+            "precision": 0.2958653570722536,
+            "recall": 0.40809299447934516,
+            "f1-score": 0.28972271781147785,
+            "support": 200.0
+        },
+        "weighted avg": {
+            "precision": 0.4064081468391813,
+            "recall": 0.345,
+            "f1-score": 0.35762704430567943,
+            "support": 200.0
+        }
+    },
+    "confusion_matrix": {
+        "labels": [
+            "Advanced",
+            "Developing",
+            "Needs Improvement",
+            "Proficient"
+        ],
+        "matrix": [
+            [
+                18,
+                5,
+                3,
+                14
+            ],
+            [
+                6,
+                6,
+                21,
+                18
+            ],
+            [
+                0,
+                1,
+                4,
+                1
+            ],
+            [
+                31,
+                17,
+                14,
+                41
+            ]
+        ]
+    }
+}
