@@ -149,9 +149,17 @@ activemq-data/
 # SageMath parsed files
 *.sage.py
 
+
+# Virtual Environment
+ml_venv/
+venv/
+.venv/
+
+
 # Environments
 .artifacts/
 .env
+.env.*
 .envrc
 .venv
 env/
@@ -222,3 +230,12 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+
+# IDE
+.vscode/
+
+
+# OS
+.DS_Store
+Thumbs.db

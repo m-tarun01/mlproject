@@ -111,7 +111,9 @@ class Model_Trainer:
                 "K-Neighbors Classifier": KNeighborsClassifier(),
 
                 "Support Vector Classifier": SVC(
-                    class_weight="balanced"
+                    class_weight="balanced",
+                    probability=True,
+                    random_state=42
                 ),
 
                 "Gradient Boosting": GradientBoostingClassifier(
